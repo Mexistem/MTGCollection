@@ -1,8 +1,13 @@
+using SQLite;
+
 namespace MtgCollection.Models
 {
+    [Table("Cards")]
     public class Card
     {
+        [PrimaryKey]
         public Guid Id { get; set; } = Guid.NewGuid();
+        [Unique]
         public required Guid ScryfallId { get; set; }
         public required string Name { get; set; }
         public string? ManaCost { get; set; } // e.g. {2}{R}
