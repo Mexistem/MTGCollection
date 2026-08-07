@@ -1,5 +1,8 @@
-﻿namespace MtgCollection.Models
+﻿using SQLite;
+
+namespace MtgCollection.Models
 {
+    [StoreAsText]
     public enum BoxType
     {
         Deck,
