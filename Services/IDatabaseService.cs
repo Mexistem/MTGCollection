@@ -14,6 +14,10 @@ namespace MtgCollection.Services
         Task<Card?> GetCardByScryfallIdAsync(Guid scryfallId);
         Task SaveCardAsync(Card card);
         Task DeleteCardAsync(Card card);
+        Task<List<BoxCard>> GetBoxCardsByBoxIdAsync(Guid boxId);
+        Task<BoxCard?> GetBoxCardAsync(Guid boxId, Guid cardId);
+        Task SaveBoxCardAsync(BoxCard boxCard);
+        Task DeleteBoxCardAsync(BoxCard boxCard);
 
     }
 }
