@@ -62,6 +62,22 @@ namespace MtgCollection.Services
         {
             await GetConnection().DeleteAsync(card);
         }
+        public async Task<List<BoxCard>> GetBoxCardsByBoxIdAsync(Guid boxId)
+        {
+            return await GetConnection().Table<BoxCard>().Where(x => x.BoxId == boxId).ToListAsync();
+        }
+        public async Task<BoxCard?> GetBoxCardAsync(Guid boxId, Guid cardId)
+        {
+            return await GetConnection().Table<BoxCard>().Where(x => x.BoxId == boxId && x.CardId == cardId).FirstOrDefaultAsync();
+        }
+        public async Task SaveBoxCardAsync(BoxCard boxCard)
+        {
+            await GetConnection().InsertOrReplaceAsync(boxCard);
+        }
+        public async Task DeleteBoxCardAsync(BoxCard boxCard)
+        {
+            await GetConnection().DeleteAsync(boxCard);
+        }
 
         private SQLiteAsyncConnection GetConnection()
         {
