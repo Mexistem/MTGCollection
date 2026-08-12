@@ -7,10 +7,10 @@ namespace MtgCollection.Models
     {
         [PrimaryKey]
         public Guid Id { get; set; } = Guid.NewGuid();
-        public required string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
         public string? Description { get; set; }
         public BoxType BoxType { get; set; }
-        public required string ColorHex { get; set; }
+        public string ColorHex { get; set; } = string.Empty;
         public int SortOrder { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

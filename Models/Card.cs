@@ -8,8 +8,8 @@ namespace MtgCollection.Models
         [PrimaryKey]
         public Guid Id { get; set; } = Guid.NewGuid();
         [Unique]
-        public required Guid ScryfallId { get; set; }
-        public required string Name { get; set; }
+        public Guid ScryfallId { get; set; }
+        public string Name { get; set; } = string.Empty;
         public string? ManaCost { get; set; } // e.g. {2}{R}
         public string? TypeLine { get; set; } // e.g. Creature - Elf Warrior
         public string? OracleText { get; set; } // e.g. Card Text
